@@ -1,0 +1,19 @@
+{
+  "assets_relative_dir": "./assets/",
+  "style_rule": "仅使用低饱和清透冷灰背景肌理与 1-2 枚克制点缀的极简几何挂件；严禁出现任何侧边浮动贴纸或第三方版权形象",
+  "default_zero_copyright_svgs": [
+    "default-assets/charm-white.svg",
+    "default-assets/charm-mint.svg"
+  ],
+  "backgrounds_placeholder": [
+    "bg-paper-grain.jpg",
+    "bg-stardust.jpg",
+    "bg-mist-film.jpg",
+    "bg-envelope-blue.jpg",
+    "bg-lace-blue.jpg"
+  ],
+  "keychain_charms_placeholder": [
+    "charm-white.png",
+    "charm-mint.png"
+  ]
+}
