@@ -31,7 +31,7 @@
 - **首尔清透冷灰玻璃 × 实体专辑预览单风 HTML（Seoul Frosted Glass & Editorial CD Preview）**：
   - 冷雾灰 `#eef2f5` + 28px 细方格底 + 上下 10px 细格纹磨砂饰边 + 柔和弥散光斑 + 深石板蓝 `#2f4358` 与清透浅薄荷 `#539a87` 点缀
   - `backdrop-filter` 磨砂玻璃卡片、透明 Jewel Case 盒脊、雾银磨砂 CD-R 装饰、银丝卷草 SVG、Photocard 非对称拼贴与封底条形码
-  - **与日语网页严格区分**：严禁出现两侧浮动贴纸、高饱和色、粉色与对称两栏；内置原创极简 SVG 挂件，零第三方图片也能直接渲染
+  - **保持“首尔病”**：严禁出现两侧浮动贴纸、高饱和色、粉色与对称两栏；内置原创极简 SVG 挂件，零第三方图片也能直接渲染
 - **Win + macOS 双持原生兼容**：全相对 POSIX 路径、UTF-8 编码、同时覆盖 Mac（`PingFang SC` + `Apple SD Gothic Neo`）与 Win（`Microsoft YaHei` + `Malgun Gothic`）字体栈，内置纯 Python 标准库离线校验脚本。
 
 ---
