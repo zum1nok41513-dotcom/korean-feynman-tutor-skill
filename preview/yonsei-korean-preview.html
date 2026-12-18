@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韩语大白话费曼网页预览 · 《延世韩国语 1》第1课材料框架</title>
+  <style>
+    :root {
+      --bg-mist: #eef2f5;
+      --ink: #27323b;
+      --muted: #6c7b88;
+      --deep-slate: #2f4358;
+      --slate-blue: #5d748a;
+      --mist-sage: #5d807a;
+      --mint-accent: #539a87;
+      --hairline: rgba(93, 116, 138, 0.16);
+      --hl-sage: rgba(164, 194, 188, 0.28);
+      --hl-blue: rgba(168, 190, 212, 0.28);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow:
+        0 18px 42px rgba(36, 52, 68, 0.065),
+        0 2px 8px rgba(36, 52, 68, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(116, 138, 158, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg-mist);
+      background-image:
+        linear-gradient(to right, rgba(88, 108, 126, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(88, 108, 126, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.78;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.64;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { top: -80px; left: -60px; width: 420px; height: 420px; background: #c6d5e4; }
+    .orb-2 { top: 36%; right: -90px; width: 460px; height: 460px; background: #c9dcd7; }
+    .orb-3 { bottom: -100px; left: 20%; width: 380px; height: 380px; background: #d9e0e8; }
+
+    .check-trim {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 10px;
+      z-index: 70;
+      pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(130, 152, 172, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(130, 152, 172, 0.22) 50%, transparent 50%);
+      background-size: 10px 10px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .check-trim.top { top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.7); }
+    .check-trim.bottom { bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.7); }
+
+    .en { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.06em; }
+    .kr {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Microsoft YaHei", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    ruby {
+      white-space: nowrap;
+      margin: 0 2px;
+    }
+    ruby rt {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.56em;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    @keyframes revealStep {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      animation: revealStep 0.45s steps(6, end) both;
+      transition: opacity 0.45s steps(6, end), transform 0.45s steps(6, end);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { animation: none !important; transition: none !important; }
+    }
+
+    /* 顶部 sticky 胶囊磨砂导航 */
+    .top-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      margin: 10px auto 0;
+      max-width: 944px;
+      padding: 0 22px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(242, 246, 250, 0.64));
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 28px rgba(36, 52, 68, 0.07);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--deep-slate);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--deep-slate);
+      color: #f4f7fa;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .canvas {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 22px 84px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .snap-section {
+      scroll-snap-align: start;
+      scroll-margin-top: 78px;
+      padding-top: 8px;
+      margin-bottom: 34px;
+    }
+
+    .glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(246, 249, 252, 0.5) 55%, rgba(238, 244, 248, 0.64));
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-sage {
+      background: linear-gradient(145deg, rgba(246, 250, 249, 0.8), rgba(234, 242, 240, 0.52) 55%, rgba(242, 247, 246, 0.65));
+    }
+
+    .jewel-glass {
+      padding-left: 44px;
+      overflow: hidden;
+    }
+
+    .jewel-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 16px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.72) 0px,
+        rgba(255, 255, 255, 0.72) 2px,
+        rgba(164, 182, 200, 0.18) 2px,
+        rgba(164, 182, 200, 0.18) 4px
+      );
+      border-right: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .jewel-hinge {
+      position: absolute;
+      left: 16px;
+      top: 18px;
+      bottom: 18px;
+      width: 6px;
+      border-right: 1px solid rgba(93, 116, 138, 0.12);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent);
+      pointer-events: none;
+    }
+
+    .filigree-tr {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .spec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(93, 116, 138, 0.22);
+      font-size: 11.5px;
+      color: var(--slate-blue);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+    }
+
+    .spec-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--deep-slate);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(93, 116, 138, 0.22);
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.32;
+      padding-right: 40px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hl-blue { background: var(--hl-blue); border-radius: 5px; padding: 1px 6px; }
+    .hl-sage { background: var(--hl-sage); border-radius: 5px; padding: 1px 6px; }
+
+    /* 首屏非对称布局 */
+    .home-hero {
+      display: grid;
+      grid-template-columns: 1.36fr 0.84fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) {
+      .home-hero { grid-template-columns: 1fr; }
+    }
+
+    .album-cover-card {
+      padding: 16px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cd-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-right: 44px;
+      margin: 6px 0 8px;
+    }
+
+    .cover-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(135deg, #dfe6ec, #eaf0ee);
+      aspect-ratio: 16 / 10.5;
+      box-shadow: 0 10px 24px rgba(36, 52, 68, 0.08);
+    }
+
+    .cover-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cd-disc {
+      position: absolute;
+      right: 2px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      z-index: 1;
+      background:
+        radial-gradient(circle at center, transparent 0 15px, rgba(255, 255, 255, 0.76) 16px 20px, transparent 21px),
+        conic-gradient(
+          from 20deg,
+          rgba(220, 228, 236, 0.9),
+          rgba(195, 214, 224, 0.78),
+          rgba(242, 246, 250, 0.94),
+          rgba(198, 216, 212, 0.78),
+          rgba(220, 228, 236, 0.9)
+        );
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 20px rgba(46, 62, 78, 0.1), inset 0 0 14px rgba(255, 255, 255, 0.8);
+      transition: transform 0.35s ease;
+    }
+
+    .album-cover-card:hover .cd-disc { transform: translateX(6px) rotate(14deg); }
+
+    .keychain-charm {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      width: 54px;
+      height: 54px;
+      z-index: 4;
+      transform: rotate(7deg);
+      filter: drop-shadow(0 6px 10px rgba(47, 67, 88, 0.18));
+      pointer-events: none;
+    }
+
+    .cover-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 3+2 非对称入口卡 */
+    .launcher-top {
+      display: grid;
+      grid-template-columns: 1.08fr 0.98fr 0.94fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .launcher-bottom {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .launcher-top, .launcher-bottom { grid-template-columns: 1fr; }
+    }
+
+    .launch-card {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(242, 246, 250, 0.56));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 24px rgba(36, 52, 68, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .launch-card.sage {
+      background: linear-gradient(145deg, rgba(244, 250, 248, 0.82), rgba(232, 242, 239, 0.58));
+    }
+
+    .launch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--deep-slate);
+    }
+
+    .launch-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 11.5px;
+      color: var(--slate-blue);
+      margin-bottom: 3px;
+    }
+
+    .launch-title { font-size: 14.5px; font-weight: 600; color: var(--deep-slate); }
+    .launch-desc { font-size: 12.6px; color: var(--muted); margin-top: 2px; }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f4f7fa;
+      background: var(--deep-slate);
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    /* 悬停玻璃提示 */
+    .tip-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: help;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(93, 116, 138, 0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--deep-slate);
+    }
+
+    .tip-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 280px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(47, 67, 88, 0.96);
+      color: #f4f7fa;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      box-shadow: 0 14px 28px rgba(36, 52, 68, 0.24);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .tip-trigger:hover .tip-popover,
+    .tip-trigger:focus .tip-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* 非对称双卡与拼装对照 */
+    .photocard-grid {
+      display: grid;
+      grid-template-columns: 1.34fr 0.96fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) {
+      .photocard-grid { grid-template-columns: 1fr; }
+    }
+
+    .mini-glass {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 16px rgba(36, 52, 68, 0.04);
+    }
+
+    .mini-glass.sage {
+      background: rgba(232, 242, 239, 0.56);
+      border-color: rgba(83, 154, 135, 0.26);
+    }
+
+    .ex-line {
+      margin: 8px 0 0;
+      font-size: 14px;
+    }
+
+    .plain-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .plain-list li { margin-bottom: 6px; }
+
+    /* 专辑封底条形码页脚 */
+    .album-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(238, 244, 248, 0.6));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--glass-shadow);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .back-top {
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--deep-slate);
+      color: #f4f7fa;
+      font-weight: 600;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+  <div class="check-trim top" aria-hidden="true"></div>
+  <div class="check-trim bottom" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="韩语教学专题导航">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#hero">KR FEYNMAN · 《延世韩国语 1》第 1 课预览</a>
+      <div class="nav-links">
+        <a class="active" href="#hero">专辑首页</a>
+        <a href="#step1">1 简单解释</a>
+        <a href="#step2">2 困惑检查</a>
+        <a href="#step3">3 改进循环</a>
+        <a href="#step4">4 理解难点</a>
+        <a href="#step5">5 教学片段</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="canvas">
+    <section id="hero" class="reveal">
+      <div class="home-hero">
+        <div class="glass jewel-glass">
+          <div class="jewel-spine" aria-hidden="true"></div>
+          <div class="jewel-hinge" aria-hidden="true"></div>
+          <svg class="filigree-tr" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M6 34 C14 34 18 22 28 22 C34 22 36 14 38 8" stroke="#5d748a" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="38" cy="8" r="2.2" fill="#539a87"/>
+          </svg>
+          <div class="spec-header">
+            <span class="spec-title">SEOUL FROSTED EDITION · NO.01</span>
+            <span class="pill-badge">使用《延世韩国语 1》第 1 课材料框架制作</span>
+          </div>
+          <h1>看字底“小底托”选助词 &amp; <span style="white-space: nowrap;">名词“是 / 不是”</span></h1>
+          <p class="hero-sub">基于<strong>《延世韩国语 1》第 1 课</strong>学习脉络生成的效果预览页（五年级大白话版 · 采用原创例句演示，不含商业教材原文）。全程零晦涩学术词，所有韩文附带拼音切分，一眼分清 <span class="hl-blue">은/는</span>、<span class="hl-sage">이/가</span> 与句尾 <span class="kr">입니다 / 입니까</span>。</p>
+        </div>
+
+        <div class="glass glass-sage album-cover-card">
+          <div class="spec-header" style="margin-bottom: 6px;">
+            <span class="spec-title">CD PREVIEW</span>
+            <span style="font-size: 11px;">UNIT 01</span>
+          </div>
+          <div class="cd-stage">
+            <div class="cover-frame">
+              <svg viewBox="0 0 320 210" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="krCover" x1="0" y1="0" x2="320" y2="210" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e3eaf0"/>
+                    <stop offset="55%" stop-color="#f5f8fa"/>
+                    <stop offset="100%" stop-color="#d8e6e2"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="210" fill="url(#krCover)"/>
+                <circle cx="92" cy="96" r="56" fill="rgba(255,255,255,0.65)" stroke="#5d748a" stroke-opacity="0.25" stroke-width="1.2"/>
+                <circle cx="212" cy="116" r="44" fill="rgba(83,154,135,0.16)" stroke="#539a87" stroke-opacity="0.35" stroke-width="1.2"/>
+                <line x1="28" y1="168" x2="292" y2="168" stroke="#5d748a" stroke-opacity="0.28" stroke-width="1"/>
+                <text x="30" y="54" fill="#2f4358" font-family="Georgia, serif" font-style="italic" font-size="16" font-weight="700">Yonsei Korean 1 · Preview</text>
+                <text x="30" y="152" fill="#5d807a" font-family="sans-serif" font-size="12" font-weight="600">은 / 는 · 이 / 가 · 입니다 / 아닙니다</text>
+              </svg>
+            </div>
+            <div class="cd-disc" aria-hidden="true"></div>
+            <svg class="keychain-charm" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <circle cx="40" cy="14" r="5" stroke="#2f4358" stroke-width="2.5" fill="#eef2f5"/>
+              <path d="M40 19 V26" stroke="#2f4358" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="42" r="10" fill="#d9ebe6" stroke="#539a87" stroke-width="2.2"/>
+              <circle cx="48" cy="42" r="10" fill="#d9ebe6" stroke="#539a87" stroke-width="2.2"/>
+              <circle cx="32" cy="56" r="10" fill="#d9ebe6" stroke="#539a87" stroke-width="2.2"/>
+              <circle cx="48" cy="56" r="10" fill="#d9ebe6" stroke="#539a87" stroke-width="2.2"/>
+              <circle cx="40" cy="49" r="3.5" fill="#2f4358"/>
+            </svg>
+          </div>
+          <div class="cover-meta">
+            <span>五年级大白话引擎</span>
+            <span class="en">TRACK 01–05</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="launcher-top">
+        <a class="launch-card" href="#step1">
+          <div class="launch-num">TRACK 01</div>
+          <div class="launch-title">简单解释：小底托开关</div>
+          <div class="launch-desc">摸清方块字底部有没有小底托</div>
+        </a>
+        <a class="launch-card sage" href="#step2">
+          <div class="launch-num">TRACK 02</div>
+          <div class="launch-title">困惑检查：3 坑 + 3 关</div>
+          <div class="launch-desc">专门抓 <span class="kr">아닙니다</span> 前漏助词</div>
+        </a>
+        <a class="launch-card" href="#step3">
+          <div class="launch-num">TRACK 03</div>
+          <div class="launch-title">改进循环：3 步顺手选</div>
+          <div class="launch-desc">看底托 → 搭尾巴 → 整句拼读</div>
+        </a>
+      </div>
+      <div class="launcher-bottom">
+        <a class="launch-card sage" href="#step4">
+          <div class="launch-num">TRACK 04</div>
+          <div class="launch-title">理解难点体检</div>
+          <div class="launch-desc">排查 <span class="kr">저</span> 缺底托却硬选 <span class="kr">은</span> 的错觉</div>
+        </a>
+        <a class="launch-card" href="#step5">
+          <div class="launch-num">TRACK 05</div>
+          <div class="launch-title">30 秒口播 &amp; 5 步 SOP</div>
+          <div class="launch-desc">考场看字选尾，零失误直接拿分</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 步骤 1：简单解释 -->
+    <section id="step1" class="snap-section reveal">
+      <div class="glass">
+        <div class="sec-head">
+          <span class="sec-badge">STEP 01 · 简单解释</span>
+          <div class="tip-trigger" tabindex="0">
+            <span>悬停小贴士：为什么有两套尾巴？</span>
+            <div class="tip-popover">
+              就像中文给单字配顺口溜：字底下有垫脚的“小底托”就容易念得磕巴，所以配 <strong>은 / 이</strong> 帮忙衔接；底下光溜溜没垫脚，就直接配 <strong>는 / 가</strong>。另外，<span class="kr">저</span> 加上 <span class="kr">가</span> 习惯变身成 <span class="kr">제가</span>！
+            </div>
+          </div>
+        </div>
+        <h2>规则只有一句话：看最后一个字底下有没有“小底托”</h2>
+        <p>《延世韩国语 1》第 1 课刚学完四十音最常考两个动作：第一，选对名词后面的小尾巴（<span class="hl-blue">은 / 는</span> 当话题标签，<span class="hl-sage">이 / 가</span> 当动作主角或配“不是”）；第二，用礼貌句尾说出“是 / 不是 / 是吗”。</p>
+
+        <div class="photocard-grid">
+          <div class="mini-glass">
+            <strong>① 看字底小底托开关，秒选连接尾巴</strong>
+            <p class="ex-line">
+              底下有小底托（例如 <span class="kr"><ruby>학생<rt>hak-saeng · 学生</rt></ruby></span> 底下有 <span class="kr">ㅇ</span>）：接 <strong><span class="kr">은 / 이</span></strong><br />
+              → <span class="kr"><ruby>민수 씨는<rt>min-su ssi-neun · 民秀</rt></ruby> <ruby>학생<rt>hak-saeng · 学生</rt></ruby><ruby>입니다<rt>im-ni-da · 是</rt></ruby>。</span>
+            </p>
+            <p class="ex-line">
+              底下光溜溜没底托（例如 <span class="kr"><ruby>저<rt>jeo · 我</rt></ruby></span> 底下空的）：接 <strong><span class="kr">는 / 가</span></strong><br />
+              → <span class="kr"><ruby>저는<rt>jeo-neun · 我</rt></ruby> <ruby>한국 사람<rt>han-guk sa-ram · 韩国人</rt></ruby><ruby>입니다<rt>im-ni-da · 是</rt></ruby>。</span>
+            </p>
+          </div>
+          <div class="mini-glass sage">
+            <strong>② 句尾“是 / 是吗 / 不是”三件套</strong>
+            <p class="ex-line">
+              是：<span class="kr"><ruby>입니다<rt>im-ni-da</rt></ruby></span>（紧贴名词，不空格）<br />
+              是吗：<span class="kr"><ruby>입니까<rt>im-ni-kka</rt></ruby>?</span>（语气上扬）<br />
+              不是：<span class="kr">이/가 <ruby>아닙니다<rt>a-nim-ni-da</rt></ruby></span>（中间<strong>加空格</strong>！）
+            </p>
+            <p class="ex-line">
+              例：<span class="kr"><ruby>의사<rt>ui-sa · 医生</rt></ruby><ruby>가<rt>ga</rt></ruby> <ruby>아닙니다<rt>a-nim-ni-da · 不是</rt></ruby>。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 步骤 2：困惑检查 -->
+    <section id="step2" class="snap-section reveal">
+      <div class="glass glass-sage">
+        <div class="sec-head">
+          <span class="sec-badge">STEP 02 · 困惑检查</span>
+          <div class="tip-trigger" tabindex="0">
+            <span>检查重点</span>
+            <div class="tip-popover">
+              注意“不是”前面一定要配 <strong>이/가</strong>，不能空着手直接说 <span class="kr">의사 아닙니다</span>！
+            </div>
+          </div>
+        </div>
+        <h2>3 个新手高频坑与 3 道盲区小关</h2>
+        <ul class="plain-list">
+          <li><strong>坑 1：</strong>看到 <span class="kr"><ruby>선생님<rt>seon-saeng-nim · 老师</rt></ruby></span> 底下明明有 <span class="kr">ㅁ</span> 小底托，却顺手接了 <span class="kr">는</span>（正确：<span class="kr">선생님은</span>）。</li>
+          <li><strong>坑 2：</strong>在 <span class="kr"><ruby>아닙니다<rt>a-nim-ni-da · 不是</rt></ruby></span> 前面漏掉 <span class="kr">이 / 가</span> 或忘记空一格。</li>
+          <li><strong>小关练习：</strong>① 给 <span class="kr"><ruby>친구<rt>chin-gu · 朋友</rt></ruby></span> 配“是……”小尾巴；② 把「不是公司职员（<span class="kr"><ruby>회사원<rt>hoe-sa-won</rt></ruby></span>）」补完整：<span class="kr">회사원___ 아닙니다.</span>；③ 用 <span class="kr">입니까?</span> 问对方「你是韩国人吗？」。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 步骤 3：改进循环 -->
+    <section id="step3" class="snap-section reveal">
+      <div class="glass">
+        <div class="sec-head">
+          <span class="sec-badge">STEP 03 · 改进循环</span>
+        </div>
+        <h2>把规矩压成 3 步顺手动作</h2>
+        <p>做题时不要背整个词组，按顺序瞄三眼：<strong>第一眼</strong>只看名词最后一个方块字的最下面，有字母垫脚就归“有底托组（选 <span class="kr">은 / 이</span>）”，没有就归“无底托组（选 <span class="kr">는 / 가</span>）”；<strong>第二眼</strong>看后面是不是“不是（<span class="kr">아닙니다</span>）”，是的话前面必须选 <span class="kr">이/가</span> 并空一格；<strong>第三眼</strong>检查“是”只改句尾最后一个音：<span class="kr">다</span> 变成 <span class="kr">까</span> 就变成提问。</p>
+      </div>
+    </section>
+
+    <!-- 步骤 4：理解难点 -->
+    <section id="step4" class="snap-section reveal">
+      <div class="glass glass-sage">
+        <div class="sec-head">
+          <span class="sec-badge">STEP 04 · 理解难点体检</span>
+        </div>
+        <h2>最容易看走眼的 2 个细节</h2>
+        <p>第一，像 <span class="kr"><ruby>저<rt>jeo</rt></ruby></span>（我）横线在右边、<span class="kr"><ruby>친구<rt>chin-gu</rt></ruby></span>（朋友）横线在下面，横线 <span class="kr">ㅡ / ㅜ</span> 是元音不是底部垫脚的小底托，只有最下面多出来的辅音（比如 <span class="kr">ㄱ, ㄴ, ㅁ, ㅇ</span>）才算小底托；第二，<span class="kr"><ruby>입니다<rt>im-ni-da</rt></ruby></span> 连着写不空格，但 <span class="kr"><ruby>아닙니다<rt>a-nim-ni-da</rt></ruby></span> 前面一定要留一个空格。</p>
+      </div>
+    </section>
+
+    <!-- 步骤 5：教学片段 -->
+    <section id="step5" class="snap-section reveal">
+      <div class="glass">
+        <div class="sec-head">
+          <span class="sec-badge">STEP 05 · 教学片段 &amp; SOP</span>
+        </div>
+        <div class="mini-glass sage" style="margin-bottom: 12px;">
+          <strong>30 秒大白话口播版：</strong>学韩语第 1 课不用背书名号黑话，只要盯住名词最后那个字的脚底下：有小底托就给它穿 <span class="kr">은 / 이</span>，光脚板就穿 <span class="kr">는 / 가</span>；说“是”直接贴上 <span class="kr">입니다</span>，说“是吗”把 <span class="kr">다</span> 换成 <span class="kr">까?</span>，说“不是”记得前面补上 <span class="kr">이/가</span> 再空一格写 <span class="kr">아닙니다</span>。
+        </div>
+        <ol class="plain-list">
+          <li><strong>找主角：</strong>圈出待接尾巴的名词最后 1 个字。</li>
+          <li><strong>查脚底：</strong>有垫脚辅音 → <span class="kr">은 / 이</span>；没有垫脚辅音 → <span class="kr">는 / 가</span>。</li>
+          <li><strong>定肯定/疑问：</strong>名词紧贴 <span class="kr">입니다</span>（陈述）或 <span class="kr">입니까?</span>（疑问）。</li>
+          <li><strong>定否定：</strong>写完 <span class="kr">이/가</span> 后先敲空格，再写 <span class="kr">아닙니다</span>。</li>
+          <li><strong>念一遍：</strong>按 <span class="kr">ㅂ+ㄴ→ㅁ</span> 的连音习惯把 <span class="kr">입니다</span> 读成 im-ni-da。</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="album-footer">
+      <div>
+        <strong style="color: var(--deep-slate);">效果预览页 · 使用《延世韩国语 1》第 1 课材料框架与原创例句制作</strong><br />
+        <span>Seoul Frosted Glass &amp; Editorial CD Preview · 五年级大白话学习流</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <svg width="104" height="30" viewBox="0 0 104 30" fill="none" aria-label="装饰条形码">
+          <rect x="2" y="2" width="2" height="24" fill="#2f4358"/>
+          <rect x="7" y="2" width="4" height="24" fill="#2f4358"/>
+          <rect x="14" y="2" width="1.5" height="24" fill="#2f4358"/>
+          <rect x="19" y="2" width="3" height="24" fill="#2f4358"/>
+          <rect x="26" y="2" width="2" height="24" fill="#2f4358"/>
+          <rect x="32" y="2" width="5" height="24" fill="#539a87"/>
+          <rect x="41" y="2" width="2" height="24" fill="#2f4358"/>
+          <rect x="46" y="2" width="3.5" height="24" fill="#2f4358"/>
+          <rect x="53" y="2" width="1.5" height="24" fill="#2f4358"/>
+          <rect x="58" y="2" width="4" height="24" fill="#2f4358"/>
+          <rect x="66" y="2" width="2" height="24" fill="#2f4358"/>
+          <rect x="72" y="2" width="3" height="24" fill="#539a87"/>
+          <rect x="79" y="2" width="2" height="24" fill="#2f4358"/>
+          <rect x="85" y="2" width="4.5" height="24" fill="#2f4358"/>
+          <rect x="93" y="2" width="2" height="24" fill="#2f4358"/>
+          <rect x="98" y="2" width="3" height="24" fill="#2f4358"/>
+        </svg>
+        <a class="back-top" href="#hero">回到顶部</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('#hero, .snap-section'));
+      if (!links.length || !sections.length) return;
+      function syncNav() {
+        var current = '#hero';
+        if (window.scrollY > 90) {
+          var offset = window.scrollY + 140;
+          sections.forEach(function (sec) {
+            if (sec.offsetTop <= offset) current = '#' + sec.id;
+          });
+        }
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === current);
+        });
+      }
+      window.addEventListener('scroll', syncNav, { passive: true });
+      syncNav();
+    })();
+  </script>
+</body>
+</html>
